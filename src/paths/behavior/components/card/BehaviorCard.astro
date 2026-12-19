@@ -1,8 +1,6 @@
 ---
 import styles from "./behavior-card.module.css";
 
-import { BehaviorSectionData } from "@behavior-path/lib/behavior-sections.data.ts";
-
 import {
 	formatCode,
 	SECTION_CODES,
@@ -91,16 +89,14 @@ const prefix = SECTION_CODES[section];
 				<span class={styles.chip}>{categoryLabel(section, category)}</span>
 				<span class={styles.codeGroup}>
 					<span class={styles.code}>{code}</span>
-					{
-						!isWip && (
-							<time
-								class={styles.codeDate}
-								datetime={isoDate}
-							>
-								{displayDate}
-							</time>
-						)
-					}
+					{!isWip && (
+						<time
+							class={styles.codeDate}
+							datetime={isoDate}
+						>
+							{displayDate}
+						</time>
+					)}
 				</span>
 			</div>
 
@@ -111,8 +107,9 @@ const prefix = SECTION_CODES[section];
 				<a
 					class={styles.link}
 					href={href}
-					>{title}</a
 				>
+					{title}
+				</a>
 			</h2>
 
 			<p class={styles.question}>{question}</p>
@@ -121,13 +118,12 @@ const prefix = SECTION_CODES[section];
 				<span
 					class={styles.english}
 					lang="en"
-					>{englishTitle}</span
 				>
-				{
-					!isWip && readingTime && (
-						<span class={styles.meta}>{readingTime} MIN</span>
-					)
-				}
+					{englishTitle}
+				</span>
+				{!isWip && readingTime && (
+					<span class={styles.meta}>{readingTime} MIN</span>
+				)}
 			</section>
 		</section>
 
